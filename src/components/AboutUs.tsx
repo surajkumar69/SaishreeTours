@@ -14,6 +14,7 @@ import {
 import { BUSINESS_INFO } from "@/lib/constants";
 import { FLEET_IMAGES } from "@/lib/images";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { gtag_report_conversion, trackWhatsAppClick } from "@/lib/gtag";
 
 export default function AboutUs() {
   return (
@@ -102,6 +103,7 @@ export default function AboutUs() {
             <div className="pt-4 flex flex-wrap items-center gap-3">
               <a
                 href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-gray-900 text-white rounded-xl text-xs font-bold hover:bg-[#a0cc28] hover:text-black transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -110,6 +112,7 @@ export default function AboutUs() {
 
               <a
                 href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-white text-gray-800 border border-gray-200 rounded-xl text-xs font-semibold hover:border-gray-400 transition-colors"
               >
                 <Building className="w-3.5 h-3.5 text-blue-600" />
@@ -120,6 +123,7 @@ export default function AboutUs() {
                 href={getGeneralWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("about_us")}
                 className="flex items-center gap-2 px-4 py-2.5 bg-[#25D366] text-white rounded-xl text-xs font-bold hover:bg-[#20be5b] shadow-sm transition-transform active:scale-95"
               >
                 <MessageCircle className="w-3.5 h-3.5 fill-white" />

@@ -203,7 +203,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'AW-11426591614');`,
+gtag('config', 'AW-11426591614');
+
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+    'send_to': 'AW-11426591614/g5U-CJOnh7QdEP7mz8gq',
+    'value': 1.0,
+    'currency': 'INR',
+    'event_callback': callback
+  });
+  return false;
+}`,
           }}
         />
         {/* End Google tag (gtag.js) */}

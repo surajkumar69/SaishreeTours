@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { SERVICES_DATA, ServiceItem } from "@/lib/constants";
 import { getServiceWhatsAppUrl } from "@/lib/whatsapp";
+import { trackWhatsAppClick } from "@/lib/gtag";
 
 const iconMap: Record<string, React.ElementType> = {
   Car,
@@ -171,6 +172,7 @@ export default function Services() {
                     href={getServiceWhatsAppUrl(service.title)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick(`service_${service.id}`)}
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20be5b] shadow-sm transition-transform active:scale-95"
                   >
                     <MessageCircle className="w-4 h-4 fill-white" />

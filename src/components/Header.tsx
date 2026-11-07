@@ -7,6 +7,7 @@ import { Phone, MessageCircle, Menu, X, Clock, MapPin, ChevronRight, Building } 
 import { BUSINESS_INFO } from "@/lib/constants";
 import { COMMON_IMAGES } from "@/lib/images";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { gtag_report_conversion, trackWhatsAppClick } from "@/lib/gtag";
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,6 +51,7 @@ export default function Header() {
           <div className="flex items-center gap-3 sm:gap-5">
             <a
               href={`tel:${BUSINESS_INFO.phoneRaw}`}
+              onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
               className="text-white font-bold hover:text-[#a0cc28] transition-colors flex items-center gap-1"
               title="24/7 Booking Helpline"
             >
@@ -59,6 +61,7 @@ export default function Header() {
             <span className="text-gray-500">|</span>
             <a
               href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+              onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
               className="text-gray-300 hover:text-white transition-colors flex items-center gap-1"
               title="Office Support Desk"
             >
@@ -111,6 +114,7 @@ export default function Header() {
                 {/* Number 1: Booking / WhatsApp */}
                 <a
                   href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                  onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                   className="flex items-center gap-1.5 text-[11px] xl:text-xs font-bold text-gray-900 hover:text-[#a0cc28] transition-colors whitespace-nowrap"
                   title="24/7 Booking Helpline & WhatsApp"
                 >
@@ -124,6 +128,7 @@ export default function Header() {
                 {/* Number 2: Office / Support */}
                 <a
                   href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                  onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
                   className="flex items-center gap-1.5 text-[11px] xl:text-xs font-semibold text-gray-600 hover:text-blue-600 transition-colors whitespace-nowrap mt-0.5"
                   title="Office Desk & Alternate Support"
                 >
@@ -138,6 +143,7 @@ export default function Header() {
               {/* Mobile Quick Call Button (Phone Icon for < lg) */}
               <a
                 href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                 className="lg:hidden p-2 text-gray-800 hover:text-[#a0cc28] hover:bg-gray-100 rounded-lg transition-colors"
                 title={`Call ${BUSINESS_INFO.phone}`}
                 aria-label="Call Booking"
@@ -150,6 +156,7 @@ export default function Header() {
                 href={getGeneralWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("header")}
                 className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white bg-[#25D366] hover:bg-[#20be5b] rounded-full shadow-xs transition-transform active:scale-95 whitespace-nowrap"
                 title="Book on WhatsApp"
               >
@@ -266,6 +273,10 @@ export default function Header() {
               {/* Number 1: Booking / WhatsApp */}
               <a
                 href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`);
+                }}
                 className="flex items-center gap-2.5 p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-bold text-xs hover:border-[#a0cc28] transition-colors"
               >
                 <div className="w-8 h-8 rounded-lg bg-[#a0cc28]/20 flex items-center justify-center text-[#6e9418] shrink-0">
@@ -280,6 +291,10 @@ export default function Header() {
               {/* Number 2: Office / Support */}
               <a
                 href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`);
+                }}
                 className="flex items-center gap-2.5 p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 font-semibold text-xs hover:border-blue-400 transition-colors"
               >
                 <div className="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 shrink-0">
@@ -296,6 +311,10 @@ export default function Header() {
                 href={getGeneralWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  trackWhatsAppClick("mobile_drawer");
+                }}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20be5b] shadow-md transition-all"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />

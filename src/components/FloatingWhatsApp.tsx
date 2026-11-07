@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { MessageCircle, Phone, Building, X } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/constants";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { gtag_report_conversion, trackWhatsAppClick } from "@/lib/gtag";
 
 export default function FloatingWhatsApp() {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -41,6 +42,7 @@ export default function FloatingWhatsApp() {
         {/* Quick Phone Call Button: Booking Helpline (Mandatory) */}
         <a
           href={`tel:${BUSINESS_INFO.phoneRaw}`}
+          onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
           aria-label={`Call Booking Helpline ${BUSINESS_INFO.phone}`}
           title={`Call Booking: ${BUSINESS_INFO.phone}`}
           className="w-11 h-11 rounded-full bg-white border border-gray-300 hover:border-[#a0cc28] text-gray-900 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all"
@@ -51,6 +53,7 @@ export default function FloatingWhatsApp() {
         {/* Quick Phone Call Button: Office Desk (Mandatory) */}
         <a
           href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+          onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
           aria-label={`Call Office Desk ${BUSINESS_INFO.officePhone}`}
           title={`Call Office: ${BUSINESS_INFO.officePhone}`}
           className="w-11 h-11 rounded-full bg-white border border-gray-300 hover:border-blue-500 text-blue-600 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all"
@@ -63,6 +66,7 @@ export default function FloatingWhatsApp() {
           href={getGeneralWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsAppClick("floating_button")}
           aria-label="Chat with Saishree Tours on WhatsApp"
           className="group relative flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#20be5b] text-white font-bold text-xs sm:text-sm shadow-xl hover:scale-105 active:scale-95 transition-all"
         >

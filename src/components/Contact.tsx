@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/constants";
 import { getWhatsAppBookingUrl } from "@/lib/whatsapp";
+import { trackContactFormConversion, gtag_report_conversion } from "@/lib/gtag";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -23,6 +24,14 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate form inputs (prevent conversion on invalid submissions)
+    if (!name.trim() || !phone.trim()) {
+      return;
+    }
+
+    // Fire Google Ads Contact Form Conversion: AW-11426591614/v0eVCOHc67IdEP7mz8gq
+    trackContactFormConversion();
 
     const url = getWhatsAppBookingUrl({
       customMessage: `Inquiry from ${name} (Phone: ${phone}). Service: ${service}. Note: ${message}`,
@@ -72,6 +81,7 @@ export default function Contact() {
                     <div className="text-[11px] text-gray-500 font-medium">Booking / WhatsApp (24/7)</div>
                     <a
                       href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                      onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                       className="font-bold text-gray-900 hover:text-[#a0cc28] transition-colors"
                     >
                       {BUSINESS_INFO.phone}
@@ -88,6 +98,7 @@ export default function Contact() {
                     <div className="text-[11px] text-gray-500 font-medium">Office Desk / Alternate Calling</div>
                     <a
                       href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                      onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
                       className="font-bold text-gray-900 hover:text-blue-600 transition-colors"
                     >
                       {BUSINESS_INFO.officePhone}

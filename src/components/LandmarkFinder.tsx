@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Search, MapPin, CheckCircle2, MessageCircle } from "lucide-react";
 import { getWhatsAppBookingUrl } from "@/lib/whatsapp";
 import { COMMON_IMAGES } from "@/lib/images";
+import { trackWhatsAppClick } from "@/lib/gtag";
 
 export default function LandmarkFinder() {
   const [landmark, setLandmark] = useState("");
@@ -13,6 +14,8 @@ export default function LandmarkFinder() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!landmark.trim()) return;
+
+    trackWhatsAppClick("landmark_finder");
 
     setResultMsg(`Cab dispatch available in and around ${landmark.trim()}. Opening WhatsApp...`);
 

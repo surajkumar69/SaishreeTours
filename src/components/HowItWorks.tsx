@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { HOW_IT_WORKS, BUSINESS_INFO } from "@/lib/constants";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { gtag_report_conversion } from "@/lib/gtag";
 
 export default function HowItWorks() {
   return (
@@ -146,6 +147,7 @@ export default function HowItWorks() {
               <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <a
                   href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                  onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                   className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold text-black bg-[#a0cc28] hover:bg-[#8eb822] rounded-xl transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5" />
@@ -153,6 +155,7 @@ export default function HowItWorks() {
                 </a>
                 <a
                   href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                  onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
                   className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-gray-700 hover:bg-gray-600 rounded-xl transition-colors"
                 >
                   <Building className="w-3.5 h-3.5 text-blue-400" />

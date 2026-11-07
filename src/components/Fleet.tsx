@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { FLEET_DATA, Vehicle } from "@/lib/constants";
 import { getVehicleWhatsAppUrl } from "@/lib/whatsapp";
+import { trackWhatsAppClick } from "@/lib/gtag";
 
 export default function Fleet() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
@@ -95,6 +96,7 @@ export default function Fleet() {
                 href={getVehicleWhatsAppUrl(item.model, item.capacity)}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick(`fleet_featured_${item.id}`)}
                 className="group bg-white rounded-2xl p-4 border border-gray-200/80 hover:border-[#a0cc28] shadow-xs hover:shadow-md transition-all text-center flex flex-col justify-between"
               >
                 <div>
@@ -245,6 +247,7 @@ export default function Fleet() {
                     href={getVehicleWhatsAppUrl(vehicle.name, vehicle.capacity)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppClick(`fleet_catalog_${vehicle.id}`)}
                     className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-sm transition-all transform group-hover:scale-101"
                   >
                     <MessageCircle className="w-4 h-4 fill-white" />

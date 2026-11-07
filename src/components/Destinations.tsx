@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { POPULAR_DESTINATIONS } from "@/lib/constants";
 import { getDestinationWhatsAppUrl } from "@/lib/whatsapp";
+import { trackWhatsAppClick } from "@/lib/gtag";
 
 export default function Destinations() {
   return (
@@ -114,6 +115,7 @@ export default function Destinations() {
                   href={getDestinationWhatsAppUrl(dest.name)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick(`destination_${dest.id}`)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20be5b] shadow-xs transition-transform active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
@@ -201,6 +203,7 @@ export default function Destinations() {
                   href="https://wa.me/918530847555?text=*Namaste%20Saishree%20Tours!*%20%F0%9F%8F%96%EF%B8%8F%0A%0AI%20want%20to%20inquire%20about%20the%20*Diveagar%20Beach%20View%20Resort*%20package%20(Diveagar%2C%20Maharashtra).%0A%0APlease%20share%20room%20options%2C%20tariff%2C%20availability%2C%20and%20cab%20package%20details%20from%20Pune.%0A%0AThank%20you!"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("diveagar_resort_modal")}
                   className="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-2xl text-xs sm:text-sm font-extrabold text-white bg-[#25D366] hover:bg-[#20be5b] shadow-md hover:shadow-lg transition-all active:scale-98"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />

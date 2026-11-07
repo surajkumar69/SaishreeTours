@@ -15,6 +15,7 @@ import {
 import { BUSINESS_INFO } from "@/lib/constants";
 import { COMMON_IMAGES } from "@/lib/images";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { gtag_report_conversion } from "@/lib/gtag";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -193,6 +194,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`tel:${BUSINESS_INFO.phoneRaw}`}
+                onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.phoneRaw}`)}
                 className="font-bold text-gray-900 hover:text-[#a0cc28] flex items-center gap-1"
               >
                 <Phone className="w-3.5 h-3.5 text-[#a0cc28]" />
@@ -201,6 +203,7 @@ export default function Footer() {
               <span className="text-gray-300">|</span>
               <a
                 href={`tel:${BUSINESS_INFO.officePhoneRaw}`}
+                onClick={() => gtag_report_conversion(`tel:${BUSINESS_INFO.officePhoneRaw}`)}
                 className="font-bold text-gray-900 hover:text-blue-600 flex items-center gap-1"
               >
                 <Building className="w-3.5 h-3.5 text-blue-600" />

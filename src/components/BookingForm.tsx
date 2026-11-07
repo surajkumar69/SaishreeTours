@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { getWhatsAppBookingUrl } from "@/lib/whatsapp";
 import { FLEET_DATA } from "@/lib/constants";
+import { trackBookingFormSubmission } from "@/lib/gtag";
 
 export default function BookingForm() {
   // Booking Timing: "Now" vs "Later" (Exact match for reference)
@@ -66,6 +67,14 @@ export default function BookingForm() {
     }
 
     setValidationError(null);
+
+    // Track booking form submission (separate from Contact conversion labels)
+    trackBookingFormSubmission({
+      tripType,
+      pickupLocation: pickupLocation.trim(),
+      dropLocation: dropLocation.trim(),
+      vehicle: selectedVehicle,
+    });
 
     const url = getWhatsAppBookingUrl({
       tripType,
