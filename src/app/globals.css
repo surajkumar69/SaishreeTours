@@ -131,6 +131,17 @@ body {
   box-shadow: 0 15px 30px rgba(160, 204, 40, 0.6), 0 0 0 6px #ffffff;
 }
 
+/* Native <dialog> lightbox scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(9, 17, 32, 0.86);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* Clean cards for light theme */
 .light-card {
   background: #ffffff;

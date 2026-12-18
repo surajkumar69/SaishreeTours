@@ -50,8 +50,8 @@ export default function Fleet() {
     {
       id: "maruti-ertiga",
       title: "Prime / Family",
-      model: "Maruti Suzuki Ertiga",
-      capacity: "5-6 Passengers",
+      model: "Maruti Suzuki Ertiga / Kia Carens",
+      capacity: "6+1 Passengers",
       image: "/images/fleet-maruti-ertiga.jpg",
       tag: "Family Favorite MPV",
       badge: "Spacious Family MPV",
@@ -68,7 +68,7 @@ export default function Fleet() {
     {
       id: "tempo-traveller-17",
       title: "First Class",
-      model: "17 Seater Tempo & Coaches",
+      model: "12 / 17 / 20 Seater Tempo & Coaches",
       capacity: "17-45 Passengers",
       image: "/images/fleet-tempo-traveller-17.jpg",
       tag: "Pushback Group Travel",
@@ -142,7 +142,7 @@ export default function Fleet() {
                 Explore Full Vehicle Specifications
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 mt-1">
-                All 11 vehicles are commercially licensed, sanitised, and chauffeur driven
+                All 12 vehicles are commercially licensed, sanitised, and chauffeur driven
               </p>
             </div>
 
@@ -159,7 +159,7 @@ export default function Fleet() {
                       : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
                   }`}
                 >
-                  {cat === "All" ? "All (11)" : cat}
+                  {cat === "All" ? "All (12)" : cat}
                 </button>
               ))}
             </div>

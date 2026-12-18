@@ -84,6 +84,14 @@ export default function Footer() {
             Our Fleet
           </Link>
           <span className="text-gray-300">|</span>
+          <Link href="/#packages" className="hover:text-[#a0cc28] transition-colors">
+            Tour Packages
+          </Link>
+          <span className="text-gray-300">|</span>
+          <Link href="/#konkan-accommodation" className="hover:text-[#a0cc28] transition-colors">
+            Konkan Stays
+          </Link>
+          <span className="text-gray-300">|</span>
           <Link href="/#services" className="hover:text-[#a0cc28] transition-colors">
             Services
           </Link>

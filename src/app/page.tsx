@@ -5,6 +5,8 @@ import HowItWorks from "@/components/HowItWorks";
 import Fleet from "@/components/Fleet";
 import LandmarkFinder from "@/components/LandmarkFinder";
 import Services from "@/components/Services";
+import ExploreTourPackages from "@/components/ExploreTourPackages";
+import KonkanAccommodation from "@/components/KonkanAccommodation";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Destinations from "@/components/Destinations";
 import AboutUs from "@/components/AboutUs";
@@ -35,6 +37,12 @@ export default function Home() {
 
         {/* 6. Our Services: Complete 20 Travel Services (Preserved 100%) */}
         <Services />
+
+        {/* 6B. Explore Our Tour Packages (10 Promotional Packages Gallery with Lightbox) */}
+        <ExploreTourPackages />
+
+        {/* 6C. Konkan Homestay & Beach Accommodation (Promotional Room Rates) */}
+        <KonkanAccommodation />
 
         {/* 7. Tour Packages & Destinations: 8 Popular Getaways from Pune */}
         <Destinations />

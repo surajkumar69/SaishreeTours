@@ -9,6 +9,7 @@ export const FLEET_IMAGES = {
   swiftDzire: "/images/fleet-swift-dzire.jpg",
   hyundaiXcent: "/images/fleet-hyundai-xcent.jpg",
   marutiErtiga: "/images/fleet-maruti-ertiga.jpg",
+  kiaCarens: "/images/fleet-kia-carens.webp",
   mahindraXuv500: "/images/fleet-mahindra-xuv500.jpg",
   toyotaInnova: "/images/fleet-toyota-innova.jpg",
   innovaCrysta: "/images/fleet-innova-crysta.jpg",
@@ -17,6 +18,28 @@ export const FLEET_IMAGES = {
   bus27: "/images/fleet-bus-27.jpg",
   bus32: "/images/fleet-bus-32.jpg",
   busLuxuryAc: "/images/fleet-bus-luxury-ac.jpg",
+} as const;
+
+export const PACKAGE_IMAGES = {
+  devgadBeaches: "/images/packages/devgad-beaches-tour.webp",
+  nivatiBhogweDevbagTarkarli: "/images/packages/nivati-bhogwe-devbag-tarkarli.webp",
+  diveagarHarihareshwarShrivardhan: "/images/packages/diveagar-harihareshwar-shrivardhan.webp",
+  malvanTarkarli: "/images/packages/malvan-tarkarli-beach-tour.webp",
+  mahabaleshwar1n2d: "/images/packages/mahabaleshwar-1n2d.webp",
+  mahabaleshwarPanchgani2n3d: "/images/packages/mahabaleshwar-panchgani-2n3d.webp",
+  jaipurUdaipur4n5d: "/images/packages/jaipur-udaipur-4n5d.webp",
+  royalRajasthan7n8d: "/images/packages/royal-rajasthan-7n8d.webp",
+  puneMumbaiDailyCab: "/images/packages/pune-mumbai-daily-cab.webp",
+  konkanHomestayStays: "/images/packages/konkan-homestay-stays.webp",
+  galleryJaisalmerCamp: "/images/packages/gallery-jaisalmer-camp.webp",
+  galleryUdaipurPalace: "/images/packages/gallery-udaipur-palace.webp",
+  galleryJaipurAmber: "/images/packages/gallery-jaipur-amber.webp",
+  gallerySuvarnaGanesh: "/images/packages/gallery-suvarna-ganesh.webp",
+  galleryKonkanShore: "/images/packages/gallery-konkan-shore.webp",
+  galleryPanchganiGhat: "/images/packages/gallery-panchgani-ghat.webp",
+  galleryExpresswayFamily: "/images/packages/gallery-expressway-family.webp",
+  galleryCorporateCab: "/images/packages/gallery-corporate-cab.webp",
+  galleryKonkanLighthouse: "/images/packages/gallery-konkan-lighthouse.webp",
 } as const;
 
 export const DESTINATION_IMAGES = {

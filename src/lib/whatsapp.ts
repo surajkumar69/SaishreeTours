@@ -76,6 +76,12 @@ export function getDestinationWhatsAppUrl(destinationName: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+export function getPackageWhatsAppUrl(packageName: string, duration?: string): string {
+  const durationPart = duration ? ` (${duration})` : "";
+  const message = `Hello SaiShree Tours, I am interested in your ${packageName}${durationPart} package. Please share the complete itinerary, availability and pricing.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export function getGeneralWhatsAppUrl(): string {
   const message = `*Hello Saishree Tours!* 👋\n\nI have an inquiry regarding your travel and cab booking services in Pune.\n\nPlease connect with me. Thank you!`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

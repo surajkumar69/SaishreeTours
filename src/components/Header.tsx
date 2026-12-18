@@ -25,6 +25,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "The Fleet", href: "/#fleet" },
     { name: "Services", href: "/#services" },
+    { name: "Tour Packages", href: "/#packages" },
     { name: "How It Works", href: "/#how-it-works" },
     { name: "Destinations", href: "/#destinations" },
     { name: "Pune–Mumbai", href: "/pune-to-mumbai-cab" },
